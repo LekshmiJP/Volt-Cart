@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Box Deals | Volt Cart</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .openbox-banner {
+            background: #0F172A;
+            color: white;
+            padding: 4rem;
+            border-radius: 2rem;
+            margin: 2rem 0 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .condition-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-likenew { background: #10B981; color: white; }
+        .badge-good { background: #3B82F6; color: white; }
+        .badge-fair { background: #F59E0B; color: white; }
+
+        .discount-tag {
+            background: #EF4444;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main class="container">
+        <header class="openbox-banner animate-fadeIn">
+            <div style="max-width: 600px;">
+                <h1 style="font-size: 3rem; margin-bottom: 1rem;">Open Box <span class="text-gradient">Deals</span></h1>
+                <p style="opacity: 0.8; font-size: 1.1rem;">Premium gadgets at unbeatable prices. Inspected, tested, and fully functional. Save up to 40% on top brands.</p>
+            </div>
+            <i class="fas fa-box-open" style="font-size: 8rem; opacity: 0.1;"></i>
+        </header>
+
+        <section class="section-padding">
+            <div class="product-grid" id="open-box-grid">
+                <!-- Open box products will be loaded here -->
+            </div>
+        </section>
+
+        <section class="form-section" style="margin-bottom: 5rem;">
+            <h3><i class="fas fa-info-circle"></i> Understanding Open Box</h3>
+            <div class="form-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 2rem;">
+                <div class="glass" style="padding: 2rem; border-radius: 1rem;">
+                    <h4 style="margin-bottom: 1rem;"><i class="fas fa-check-double" style="color: #10B981;"></i> Inspected</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Every item undergoes a rigorous 50-point inspection by our certified technicians.</p>
+                </div>
+                <div class="glass" style="padding: 2rem; border-radius: 1rem;">
+                    <h4 style="margin-bottom: 1rem;"><i class="fas fa-tools" style="color: #3B82F6;"></i> Tested</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Fully tested for performance, battery life, and display quality to ensure it works like new.</p>
+                </div>
+                <div class="glass" style="padding: 2rem; border-radius: 1rem;">
+                    <h4 style="margin-bottom: 1rem;"><i class="fas fa-undo" style="color: #F59E0B;"></i> 7-Day Returns</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Not satisfied? Return it within 7 days for a full refund. No questions asked.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('open-box-grid');
+            // Simulate open box products by selecting a few and adding condition
+            const openBoxProducts = products.slice(0, 6).map((p, index) => ({
+                ...p,
+                condition: ['likenew', 'good', 'fair'][index % 3],
+                discount: Math.floor(Math.random() * 20) + 15
+            }));
+
+            openBoxProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card glass';
+                card.innerHTML = `
+                    <div class="product-img">
+                        <span class="condition-badge badge-${product.condition}">${product.condition.replace('likenew', 'Like New')}</span>
+                        <a href="product-details.html?id=${product.id}">
+                            <img src="${product.image}" alt="${product.name}">
+                        </a>
+                        <div style="position: absolute; bottom: 10px; left: 10px;">
+                            <span class="discount-tag">${product.discount}% OFF</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="category-tag">${product.category}</span>
+                        <a href="product-details.html?id=${product.id}">
+                            <h3>${product.name}</h3>
+                        </a>
+                        <div class="product-footer">
+                            <div>
+                                <span class="price" style="color: #EF4444;">${formatPrice(product.price * (1 - product.discount/100))}</span>
+                                <span style="text-decoration: line-through; color: var(--text-muted); font-size: 0.8rem; margin-left: 0.5rem;">${formatPrice(product.price)}</span>
+                            </div>
+                            <button class="add-btn" onclick="event.preventDefault(); addToCart(${product.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | Volt Cart</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .products-page {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2.5rem;
+            padding-top: 3rem;
+        }
+
+        .filter-sidebar {
+            background: var(--glass);
+            padding: 2rem;
+            border-radius: 1rem;
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: var(--accent-blue);
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .filter-option input {
+            accent-color: var(--accent-blue);
+        }
+
+        .filter-option:hover {
+            color: var(--text-main);
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .sort-select {
+            padding: 0.5rem 1rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            border-radius: 0.5rem;
+            outline: none;
+        }
+
+        @media (max-width: 992px) {
+            .products-page {
+                grid-template-columns: 1fr;
+            }
+            .filter-sidebar {
+                display: none; /* Add a toggle for mobile later */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar (Same as index.html) -->
+    <!-- ... (Reusing Navbar) ... -->
+    <div id="navbar-placeholder"></div>
+
+    <main class="container">
+        <div class="products-page section-padding">
+            <!-- Sidebar -->
+            <aside class="filter-sidebar">
+                <div class="filter-group">
+                    <h4>Categories</h4>
+                    <div id="category-filters">
+                        <label class="filter-option"><input type="checkbox" value="Mobiles"> Mobiles</label>
+                        <label class="filter-option"><input type="checkbox" value="Laptops"> Laptops</label>
+                        <label class="filter-option"><input type="checkbox" value="TVs"> TVs</label>
+                        <label class="filter-option"><input type="checkbox" value="Accessories"> Accessories</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <div id="price-filters">
+                        <label class="filter-option"><input type="radio" name="price" value="0-1000"> Under AED 1,000</label>
+                        <label class="filter-option"><input type="radio" name="price" value="1000-5000"> AED 1,000 - 5,000</label>
+                        <label class="filter-option"><input type="radio" name="price" value="5000-10000"> AED 5,000 - 10,000</label>
+                        <label class="filter-option"><input type="radio" name="price" value="10000+"> Over AED 10,000</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Brands</h4>
+                    <div id="brand-filters">
+                        <label class="filter-option"><input type="checkbox" value="Apple"> Apple</label>
+                        <label class="filter-option"><input type="checkbox" value="Samsung"> Samsung</label>
+                        <label class="filter-option"><input type="checkbox" value="Sony"> Sony</label>
+                        <label class="filter-option"><input type="checkbox" value="LG"> LG</label>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" onclick="resetFilters()">Reset Filters</button>
+            </aside>
+
+            <!-- Product Display Area -->
+            <section class="products-content">
+                <div class="products-header">
+                    <p id="product-count">Showing all products</p>
+                    <div class="sort-area">
+                        <label>Sort by:</label>
+                        <select class="sort-select" onchange="sortProducts(this.value)">
+                            <option value="popular">Popularity</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Average Rating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="products-grid" class="product-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Inline Navbar and Footer Loading (Since we don't have a template engine)
+        // In a real app, these would be partials or components.
+        async function loadShared() {
+            // Since this is a local setup, I'll just manually inject them for now or refer to a component script.
+            // For this specific task, I'll use a hacky but functional approach by putting the navbar HTML in a string.
+        }
+
+        // Product Filtering Logic
+        let filteredProducts = [...products];
+        const grid = document.getElementById('products-grid');
+
+        function renderProducts(items) {
+            grid.innerHTML = '';
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 5rem 0;">No products found matching your criteria.</p>';
+                return;
+            }
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card glass';
+                card.innerHTML = `
+                    <div class="product-img">
+                        <a href="product-details.html?id=${product.id}">
+                            <img src="${product.image}" alt="${product.name}">
+                        </a>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="category-tag">${product.category}</span>
+                        <a href="product-details.html?id=${product.id}">
+                            <h3>${product.name}</h3>
+                        </a>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> <span>${product.rating}</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="price">${formatPrice(product.price)}</span>
+                            <button class="add-btn" onclick="event.preventDefault(); addToCart(${product.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            document.getElementById('product-count').textContent = `Showing ${items.length} products`;
+        }
+
+        function filterProducts() {
+            const selectedCategories = Array.from(document.querySelectorAll('#category-filters input:checked')).map(i => i.value);
+            const selectedBrands = Array.from(document.querySelectorAll('#brand-filters input:checked')).map(i => i.value);
+            const selectedPriceRange = document.querySelector('#price-filters input:checked')?.value;
+
+            filteredProducts = products.filter(p => {
+                const catMatch = selectedCategories.length === 0 || selectedCategories.includes(p.category);
+                const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(p.brand);
+                
+                let priceMatch = true;
+                if (selectedPriceRange) {
+                    const [min, max] = selectedPriceRange.split('-').map(Number);
+                    if (selectedPriceRange.includes('+')) {
+                        priceMatch = p.price >= 10000;
+                    } else {
+                        priceMatch = p.price >= min && p.price <= max;
+                    }
+                }
+
+                return catMatch && brandMatch && priceMatch;
+            });
+
+            renderProducts(filteredProducts);
+        }
+
+        function sortProducts(criteria) {
+            if (criteria === 'price-low') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (criteria === 'price-high') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (criteria === 'rating') {
+                filteredProducts.sort((a, b) => b.rating - a.rating);
+            } else {
+                filteredProducts = [...products]; // Default to popularity/initial order
+            }
+            renderProducts(filteredProducts);
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('input').forEach(i => i.checked = false);
+            filteredProducts = [...products];
+            renderProducts(filteredProducts);
+        }
+
+        // Event Listeners
+        document.querySelectorAll('input').forEach(i => {
+            i.addEventListener('change', filterProducts);
+        });
+
+        // Initialize from URL query
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlCat = urlParams.get('category');
+        if (urlCat) {
+            const checkbox = document.querySelector(`#category-filters input[value="${urlCat}"]`);
+            if (checkbox) checkbox.checked = true;
+            filterProducts();
+        } else {
+            renderProducts(products);
+        }
+    </script>
+</body>
+</html>

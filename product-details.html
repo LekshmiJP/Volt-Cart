@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Volt Cart</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .details-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .main-img {
+            width: 100%;
+            height: 500px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: var(--glass);
+        }
+
+        .main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 2rem;
+        }
+
+        .thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .thumb {
+            aspect-ratio: 1;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 2px solid transparent;
+            cursor: pointer;
+            background: var(--glass);
+        }
+
+        .thumb.active {
+            border-color: var(--accent-blue);
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .details-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-badge {
+            color: var(--accent-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .price-large {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 1.5rem 0;
+            display: block;
+        }
+
+        .desc-text {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .specs-table td {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .specs-table td:first-child {
+            font-weight: 600;
+            color: var(--text-muted);
+            width: 150px;
+        }
+
+        .actions-card {
+            background: var(--glass);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--glass-border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .qty-val {
+            font-size: 1.2rem;
+            font-weight: 700;
+            width: 30px;
+            text-align: center;
+        }
+
+        .buy-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 992px) {
+            .details-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main class="container section-padding">
+        <div id="product-details" class="details-wrapper">
+            <!-- Details will be loaded here -->
+            <div class="loading">Loading product details...</div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const product = products.find(p => p.id === productId);
+
+            if (!product) {
+                document.getElementById('product-details').innerHTML = '<h2>Product not found.</h2>';
+                return;
+            }
+
+            // Update Page Title
+            document.title = `${product.name} | Volt Cart`;
+
+            const detailsHTML = `
+                <div class="gallery-container">
+                    <div class="main-img glass">
+                        <img src="${product.image}" alt="${product.name}" id="main-image">
+                    </div>
+                    <div class="thumb-grid">
+                        <div class="thumb active" onclick="changeImage('${product.image}', this)">
+                            <img src="${product.image}" alt="thumb">
+                        </div>
+                        <div class="thumb" onclick="changeImage('https://images.unsplash.com/photo-1664355680555-12687f77e0d3?q=80&w=1080&auto=format&fit=crop&fm=jpg', this)">
+                            <img src="https://images.unsplash.com/photo-1664355680555-12687f77e0d3?q=80&w=200&auto=format&fit=crop&fm=jpg" alt="thumb">
+                        </div>
+                        <div class="thumb" onclick="changeImage('https://images.unsplash.com/photo-1672385245363-f4e7ed05a63c?q=80&w=1080&auto=format&fit=crop&fm=jpg', this)">
+                            <img src="https://images.unsplash.com/photo-1672385245363-f4e7ed05a63c?q=80&w=200&auto=format&fit=crop&fm=jpg" alt="thumb">
+                        </div>
+                        <div class="thumb" onclick="changeImage('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1080&auto=format&fit=crop&fm=jpg', this)">
+                            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=200&auto=format&fit=crop&fm=jpg" alt="thumb">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-content">
+                    <span class="brand-badge">${product.brand}</span>
+                    <h1>${product.name}</h1>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span style="color: var(--text-muted); margin-left: 0.5rem;">(${product.rating} / 5.0)</span>
+                    </div>
+
+                    <span class="price-large">${formatPrice(product.price)}</span>
+                    <p class="desc-text">${product.description}</p>
+
+                    <table class="specs-table">
+                        ${Object.entries(product.specs).map(([key, value]) => `
+                            <tr>
+                                <td>${key.charAt(0).toUpperCase() + key.slice(1)}</td>
+                                <td>${value}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+
+                    <div class="actions-card">
+                        <div class="qty-selector">
+                            <label style="font-weight: 600;">Quantity:</label>
+                            <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                            <span class="qty-val" id="qty-count">1</span>
+                            <button class="qty-btn" onclick="updateQty(1)">+</button>
+                        </div>
+                        <div class="buy-btns">
+                            <button class="btn btn-primary" style="justify-content: center;" onclick="handleAddToCart(${product.id})">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline" style="justify-content: center;">
+                                <i class="fas fa-bolt"></i> Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('product-details').innerHTML = detailsHTML;
+        });
+
+        let currentQty = 1;
+        function updateQty(val) {
+            currentQty = Math.max(1, currentQty + val);
+            document.getElementById('qty-count').textContent = currentQty;
+        }
+
+        function changeImage(src, thumb) {
+            document.getElementById('main-image').src = src;
+            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+
+        function handleAddToCart(id) {
+            for(let i=0; i < currentQty; i++) {
+                addToCart(id);
+            }
+        }
+    </script>
+</body>
+</html>

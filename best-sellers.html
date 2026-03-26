@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Sellers | Volt Cart</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main class="container section-padding">
+        <header style="margin-bottom: 4rem;">
+            <span class="hero-tag">Top Rated</span>
+            <h1 class="section-title">Best Sellers</h1>
+            <p style="color: var(--text-muted); margin-top: 1rem;">The most popular products loved by our customers.</p>
+        </header>
+
+        <div class="product-grid" id="best-sellers-grid">
+            <!-- Best selling products will be loaded here -->
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('best-sellers-grid');
+            // Sort by rating descending
+            const bestSellers = [...products].sort((a, b) => b.rating - a.rating);
+
+            bestSellers.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card glass';
+                card.innerHTML = `
+                    <div class="product-img">
+                        <a href="product-details.html?id=${product.id}">
+                            <img src="${product.image}" alt="${product.name}">
+                        </a>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="category-tag">${product.category}</span>
+                        <a href="product-details.html?id=${product.id}">
+                            <h3>${product.name}</h3>
+                        </a>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> <span>${product.rating}</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="price">${formatPrice(product.price)}</span>
+                            <button class="add-btn" onclick="event.preventDefault(); addToCart(${product.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

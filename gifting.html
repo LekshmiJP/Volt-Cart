@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volt Gifting | Gift the Future</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gift-hero {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 8rem 0;
+            text-align: center;
+        }
+
+        .gift-occasion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .occasion-card {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .occasion-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .occasion-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .occasion-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            color: white;
+        }
+
+        .price-gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .price-card {
+            padding: 2rem;
+            text-align: center;
+            border-radius: 1rem;
+            border: 2px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .price-card:hover {
+            border-color: var(--accent-blue);
+            background: var(--glass);
+        }
+
+        .egift-section {
+            background: var(--secondary-bg);
+            border-radius: 2rem;
+            padding: 4rem;
+            margin-top: 5rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .egift-card-mock {
+            width: 400px;
+            height: 250px;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            border-radius: 1rem;
+            padding: 2rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 768px) {
+            .egift-section {
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+            }
+            .egift-card-mock {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <header class="gift-hero">
+        <div class="container">
+            <h1 class="text-gradient" style="font-size: 4rem;">Volt Gifting</h1>
+            <p style="font-size: 1.2rem; margin-top: 1rem; color: var(--text-muted);">Find the perfect tech gift for your loved ones, for every occasion.</p>
+            
+            <div class="gift-occasion-grid">
+                <div class="occasion-card">
+                    <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&q=80&w=600" alt="Birthday">
+                    <div class="occasion-overlay">
+                        <h3>Birthdays</h3>
+                    </div>
+                </div>
+                <div class="occasion-card">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=400" alt="Anniversary">
+                    <div class="occasion-overlay">
+                        <h3>Anniversaries</h3>
+                    </div>
+                </div>
+                <div class="occasion-card">
+                    <img src="https://images.unsplash.com/photo-1623461487986-9400110de28e?q=80&w=1080&auto=format&fit=crop&fm=jpg" alt="Graduation">
+                    <div class="occasion-overlay">
+                        <h3>Graduation</h3>
+                    </div>
+                </div>
+                <div class="occasion-card">
+                    <img src="https://images.unsplash.com/photo-1543857778-c4a1a3e0b2eb?auto=format&fit=crop&q=80&w=400" alt="Festivals">
+                    <div class="occasion-overlay">
+                        <h3>Festivals</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container section-padding">
+        <h2 class="section-title">Shop by Price</h2>
+        <div class="price-gift-grid">
+            <div class="price-card">
+                <h3>Under AED 500</h3>
+                <p style="margin: 1rem 0; color: var(--text-muted);">Accessories, Audio, & More</p>
+                <a href="products.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Shop Now</a>
+            </div>
+            <div class="price-card">
+                <h3>AED 500 - 2000</h3>
+                <p style="margin: 1rem 0; color: var(--text-muted);">Tablets, Wearables, & Gadgets</p>
+                <a href="products.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Shop Now</a>
+            </div>
+            <div class="price-card">
+                <h3>AED 2000 - 5000</h3>
+                <p style="margin: 1rem 0; color: var(--text-muted);">Smartphones & Consoles</p>
+                <a href="products.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Shop Now</a>
+            </div>
+            <div class="price-card">
+                <h3>Above AED 5000</h3>
+                <p style="margin: 1rem 0; color: var(--text-muted);">Premium Laptops & TVs</p>
+                <a href="products.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Shop Now</a>
+            </div>
+        </div>
+
+        <section class="egift-section animate-fadeIn">
+            <div class="egift-card-mock">
+                <div>
+                    <h2 style="font-weight: 800;">Volt Cart</h2>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">ELECTRONIC GIFT CARD</p>
+                </div>
+                <div>
+                    <p style="font-size: 1.5rem; font-weight: 700;">AED 1,000</p>
+                    <p style="font-size: 0.7rem; opacity: 0.8;">VALID WORLDWIDE • SECURE TOKEN</p>
+                </div>
+            </div>
+            <div class="egift-content">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">The Ultimate Freedom</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Not sure what to get? Give them the gift of choice with a Volt E-Gift Card. Delivered instantly to their inbox.</p>
+                <button class="btn btn-primary" style="height: 60px; padding: 0 3rem;">Buy E-Gift Card</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>

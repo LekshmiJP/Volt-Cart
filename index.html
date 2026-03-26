@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volt Cart | Premium Electronics Store</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Carousel Section -->
+    <section class="container" style="margin-top: 2rem;">
+        <div class="home-hero">
+            <div class="carousel-container" id="hero-carousel">
+                <!-- Slide 1: Smartphones -->
+                <div class="carousel-slide active">
+                    <div class="carousel-content">
+                        <span class="hero-tag">Latest Launch</span>
+                        <h1 style="font-size: 3rem; margin: 0.5rem 0 1.5rem 0;">iPhone 15 Pro <br><span class="text-gradient">Titanium. Strong. Light.</span></h1>
+                        <p>Experience the next generation of performance with the A17 Pro chip. Designed for greatness.</p>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <a href="product-details.html?id=1" class="btn btn-primary">Buy Now</a>
+                            <a href="products.html?category=Mobiles" class="btn btn-outline">Explore Mobiles</a>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1709528922644-0a62ebbe93ba?w=800&auto=format&fit=crop&q=80" alt="iPhone 15 Pro" class="carousel-image">
+                </div>
+
+                <!-- Slide 2: Laptops -->
+                <div class="carousel-slide">
+                    <div class="carousel-content">
+                        <span class="hero-tag">Workstation Grade</span>
+                        <h1 style="font-size: 3rem; margin: 0.5rem 0 1.5rem 0;">MacBook Air M3 <br><span class="text-gradient">Lean. Mean. M3 Machine.</span></h1>
+                        <p>The world's most popular laptop is now even more powerful. Portability meets pure speed.</p>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <a href="product-details.html?id=2" class="btn btn-primary">Shop Now</a>
+                            <a href="products.html?category=Laptops" class="btn btn-outline">View Laptops</a>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=800" alt="MacBook Air" class="carousel-image">
+                </div>
+
+                <!-- Slide 3: Audio -->
+                <div class="carousel-slide">
+                    <div class="carousel-content">
+                        <span class="hero-tag">Pure Sound</span>
+                        <h1 style="font-size: 3rem; margin: 0.5rem 0 1.5rem 0;">Precision Audio <br><span class="text-gradient">Silence the World.</span></h1>
+                        <p>Industry-leading noise cancellation. Unmatched sound quality. Your music, redefined.</p>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <a href="products.html?category=Accessories" class="btn btn-primary">Shop Audio</a>
+                            <a href="products.html" class="btn btn-outline">All Deals</a>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800" alt="Premium Audio" class="carousel-image">
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <button class="carousel-btn carousel-prev" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-btn carousel-next" onclick="moveSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+            <!-- Dots -->
+            <div class="carousel-nav" id="carousel-dots">
+                <span class="carousel-dot active" onclick="currentSlide(0)"></span>
+                <span class="carousel-dot" onclick="currentSlide(1)"></span>
+                <span class="carousel-dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Category Carousel -->
+    <section class="categories section-padding">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-carousel-container">
+                <div class="category-carousel">
+                    <a href="products.html?category=Mobiles" class="category-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Mobiles</span>
+                    </a>
+                    <a href="products.html?category=Laptops" class="category-item">
+                        <i class="fas fa-laptop"></i>
+                        <span>Laptops</span>
+                    </a>
+                    <a href="products.html?category=TVs" class="category-item">
+                        <i class="fas fa-tv"></i>
+                        <span>TVs</span>
+                    </a>
+                    <a href="products.html?category=Accessories" class="category-item">
+                        <i class="fas fa-headphones"></i>
+                        <span>Accessories</span>
+                    </a>
+                    <a href="products.html?category=Mobiles" class="category-item">
+                        <i class="fas fa-tablet-alt"></i>
+                        <span>Tablets</span>
+                    </a>
+                    <a href="products.html" class="category-item">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Gaming</span>
+                    </a>
+                    <a href="products.html" class="category-item">
+                        <i class="fas fa-camera"></i>
+                        <span>Cameras</span>
+                    </a>
+                    <a href="products.html" class="category-item">
+                        <i class="fas fa-microchip"></i>
+                        <span>Components</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Area -->
+    <section class="offer-section">
+        <div class="container">
+            <div class="offer-grid">
+                <div class="offer-banner">
+                    <img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?auto=format&fit=crop&q=80&w=800" alt="Special Offer">
+                    <div class="offer-content">
+                        <span class="offer-badge">Limited Offer</span>
+                        <h3>Mega Sale 2024</h3>
+                        <p>Up to 50% Off on Laptops</p>
+                        <a href="products.html?category=Laptops" class="btn btn-primary" style="align-self: flex-start;">Shop Now</a>
+                    </div>
+                </div>
+                <div class="offer-banner">
+                    <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&q=80&w=800" alt="New Arrival">
+                    <div class="offer-content">
+                        <span class="offer-badge" style="background: var(--accent-blue);">New Arrival</span>
+                        <h3>Smartphone Fest</h3>
+                        <p>Flat AED 500 Off on Exchange</p>
+                        <a href="products.html?category=Mobiles" class="btn btn-primary" style="align-self: flex-start;">Grab Deal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured section-padding" style="background: var(--bg-white);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <a href="products.html" class="view-all" style="color: var(--primary-blue); font-weight: 600;">View All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div id="featured-grid" class="product-grid" style="margin-top: 3rem;">
+                <!-- Products will be loaded here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Price -->
+    <section class="price-section section-padding">
+        <div class="container">
+            <h2 class="section-title">Shop by Price</h2>
+            <div class="price-grid" style="margin-top: 3rem;">
+                <a href="products.html?maxPrice=1000" class="price-card">
+                    <span class="range">Under AED 1000</span>
+                    <span class="label">Budget Friendly</span>
+                </a>
+                <a href="products.html?minPrice=1000&maxPrice=3000" class="price-card">
+                    <span class="range">AED 1000 - 3000</span>
+                    <span class="label">Most Popular</span>
+                </a>
+                <a href="products.html?minPrice=3000&maxPrice=5000" class="price-card">
+                    <span class="range">AED 3000 - 5000</span>
+                    <span class="label">Premium Tech</span>
+                </a>
+                <a href="products.html?minPrice=5000" class="price-card">
+                    <span class="range">Above AED 5000</span>
+                    <span class="label">Ultimate Power</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals of the Day Carousel -->
+    <section class="deals section-padding" style="background: var(--bg-white);">
+        <div class="container">
+            <div class="carousel-wrapper" style="position: relative;">
+                <div id="deals-slider" class="deals-carousel">
+                    <!-- Slide 1: Sony Headphones -->
+                    <div class="deal-slide active">
+                        <div class="deals-container">
+                            <div class="deals-image">
+                                <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&q=80&w=800" alt="Deal 1">
+                                <div class="deal-badge">Save 30%</div>
+                            </div>
+                            <div class="deals-info" style="text-align: left;">
+                                <span class="hero-tag">Pulse-Pounding Price</span>
+                                <h2 class="section-title" style="margin-bottom: 0.5rem;">Deals of the Day</h2>
+                                <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 1rem;">Sony WH-1000XM5 Wireless Headphones</h3>
+                                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Experience industry-leading noise cancellation and premium sound. Strictly limited stock!</p>
+                                <div class="timer">
+                                    <div class="timer-box"><span id="hour">00</span><label>Hours</label></div>
+                                    <div class="timer-box"><span id="minute">00</span><label>Mins</label></div>
+                                    <div class="timer-box"><span id="second">00</span><label>Secs</label></div>
+                                </div>
+                                <div class="deal-price-wrapper" style="margin-top: 2rem; display: flex; align-items: baseline; gap: 1rem;">
+                                    <span style="font-size: 2rem; font-weight: 800; color: var(--primary-blue);">AED 1,099</span>
+                                    <span style="text-decoration: line-through; color: var(--text-muted); font-size: 1.2rem;">AED 1,399</span>
+                                </div>
+                                <div style="margin-top: 2rem;"><a href="product-details.html?id=4" class="btn btn-primary">Buy Now</a></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Samsung S24 Ultra -->
+                    <div class="deal-slide">
+                        <div class="deals-container">
+                            <div class="deals-image">
+                                <img src="https://images.unsplash.com/photo-1678911820864-e2c567c655d7?auto=format&fit=crop&q=80&w=800" alt="Deal 2">
+                                <div class="deal-badge">Hot Deal</div>
+                            </div>
+                            <div class="deals-info" style="text-align: left;">
+                                <span class="hero-tag" style="background: var(--accent-blue);">AI Enhanced</span>
+                                <h2 class="section-title" style="margin-bottom: 0.5rem;">Deals of the Day</h2>
+                                <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 1rem;">Samsung Galaxy S24 Ultra</h3>
+                                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">The ultimate AI smartphone with 200MP camera and Titanium frame. Exclusive UAE offer.</p>
+                                <div class="timer">
+                                    <div class="timer-box"><span>04</span><label>Hours</label></div>
+                                    <div class="timer-box"><span>45</span><label>Mins</label></div>
+                                    <div class="timer-box"><span>12</span><label>Secs</label></div>
+                                </div>
+                                <div class="deal-price-wrapper" style="margin-top: 2rem; display: flex; align-items: baseline; gap: 1rem;">
+                                    <span style="font-size: 2rem; font-weight: 800; color: var(--primary-blue);">AED 3,999</span>
+                                    <span style="text-decoration: line-through; color: var(--text-muted); font-size: 1.2rem;">AED 4,599</span>
+                                </div>
+                                <div style="margin-top: 2rem;"><a href="product-details.html?id=2" class="btn btn-primary">Shop Now</a></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: MacBook Air -->
+                    <div class="deal-slide">
+                        <div class="deals-container">
+                            <div class="deals-image">
+                                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=800" alt="Deal 3">
+                                <div class="deal-badge">Student Pack</div>
+                            </div>
+                            <div class="deals-info" style="text-align: left;">
+                                <span class="hero-tag">Back to School</span>
+                                <h2 class="section-title" style="margin-bottom: 0.5rem;">Deals of the Day</h2>
+                                <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 1rem;">MacBook Air M3 Chip</h3>
+                                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Experience unbeatable speed and battery life with the latest M3 chip. Perfect for pros.</p>
+                                <div class="timer">
+                                    <div class="timer-box"><span>02</span><label>Hours</label></div>
+                                    <div class="timer-box"><span>15</span><label>Mins</label></div>
+                                    <div class="timer-box"><span>55</span><label>Secs</label></div>
+                                </div>
+                                <div class="deal-price-wrapper" style="margin-top: 2rem; display: flex; align-items: baseline; gap: 1rem;">
+                                    <span style="font-size: 2rem; font-weight: 800; color: var(--primary-blue);">AED 4,999</span>
+                                    <span style="text-decoration: line-through; color: var(--text-muted); font-size: 1.2rem;">AED 5,499</span>
+                                </div>
+                                <div style="margin-top: 2rem;"><a href="product-details.html?id=3" class="btn btn-primary">Get Offer</a></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: LG OLED TV -->
+                    <div class="deal-slide">
+                        <div class="deals-container">
+                            <div class="deals-image">
+                                <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=800" alt="Deal 4">
+                                <div class="deal-badge">Epic Savings</div>
+                            </div>
+                            <div class="deals-info" style="text-align: left;">
+                                <span class="hero-tag" style="background: var(--accent-blue);">Home Cinema</span>
+                                <h2 class="section-title" style="margin-bottom: 0.5rem;">Deals of the Day</h2>
+                                <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 1rem;">LG C3 65" 4K OLED TV</h3>
+                                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">The best OLED TV for gaming and movies. Peak brightness and infinite contrast.</p>
+                                <div class="timer">
+                                    <div class="timer-box"><span>06</span><label>Hours</label></div>
+                                    <div class="timer-box"><span>00</span><label>Mins</label></div>
+                                    <div class="timer-box"><span>00</span><label>Secs</label></div>
+                                </div>
+                                <div class="deal-price-wrapper" style="margin-top: 2rem; display: flex; align-items: baseline; gap: 1rem;">
+                                    <span style="font-size: 2rem; font-weight: 800; color: var(--primary-blue);">AED 6,499</span>
+                                    <span style="text-decoration: line-through; color: var(--text-muted); font-size: 1.2rem;">AED 7,499</span>
+                                </div>
+                                <div style="margin-top: 2rem;"><a href="product-details.html?id=5" class="btn btn-primary">Buy Now</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls for Deals -->
+                <button class="deal-nav-btn prev" onclick="moveDeal(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="deal-nav-btn next" onclick="moveDeal(1)"><i class="fas fa-chevron-right"></i></button>
+
+                <!-- Dots for Deals -->
+                <div class="deal-dots-container" id="deals-dots">
+                    <span class="deal-dot active" onclick="currentDeal(0)"></span>
+                    <span class="deal-dot" onclick="currentDeal(1)"></span>
+                    <span class="deal-dot" onclick="currentDeal(2)"></span>
+                    <span class="deal-dot" onclick="currentDeal(3)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/carousel.js"></script>
+
+    <script>
+        // Load Featured Products
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('featured-grid');
+            if(!grid) return;
+            const featured = products.filter(p => p.featured);
+            
+            featured.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card glass';
+                card.innerHTML = `
+                    <div class="product-img">
+                        <a href="product-details.html?id=${product.id}">
+                            <img src="${product.image}" alt="${product.name}">
+                        </a>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="category-tag">${product.category}</span>
+                        <a href="product-details.html?id=${product.id}">
+                            <h3>${product.name}</h3>
+                        </a>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> <span>${product.rating}</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="price">${formatPrice(product.price)}</span>
+                            <button class="add-btn" onclick="event.preventDefault(); addToCart(${product.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>
